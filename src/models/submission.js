@@ -1,6 +1,6 @@
 const {mongoose,Schema}=require('mongoose');
 
-const SubmissionSchema= new Schema({
+const submissionSchema= new Schema({
     userId:{
         type: Schema.Types.ObjectId,
         ref:'User',
@@ -25,7 +25,7 @@ const SubmissionSchema= new Schema({
         enum:['pending','accepted','wrong','error']
     },
     runtime:{
-        type:Number,
+        type:Number, //milisecond
         default:0
     },
     memory:{
@@ -48,6 +48,6 @@ const SubmissionSchema= new Schema({
     timestamps:true
 }) 
 
-const User= mongoose.model("user",UserSchema);
+const Submission= mongoose.model("submission",submissionSchema);
 
-module.exports = User;
+module.exports = Submission;

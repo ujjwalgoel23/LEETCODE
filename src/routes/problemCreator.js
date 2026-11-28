@@ -14,7 +14,7 @@ problemRouter.delete("/delete/:id",adminMiddleware,deleteProblem);
 //  requires user access
 problemRouter.get("/problemById/:id",userMiddleware,getProblemById);
 problemRouter.get("/getAllProblem",userMiddleware,getAllProblem);
-problemRouter.get("/problemSolvedByUser",userMiddleware,solvedAllProblemByUser );
+// problemRouter.get("/problemSolvedByUser",userMiddleware,solvedAllProblemByUser );
 
 
 module.exports= problemRouter;

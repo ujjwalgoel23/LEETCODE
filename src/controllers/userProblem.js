@@ -144,7 +144,10 @@ const getProblemById = async(req,res)=>{
        if(!id)
         return res.status(400).send("INVALID ID FIELD");
 
-            const fetchProblem = await Problem.findById(id);
+            const fetchProblem = await Problem.findById(id).select('title description difficulty tags visibleTestCases startCode referenceSolution problemCreator');
+// iss line ko hm aase bhe likh skte hai=>
+    //             const fetchProblem = await Problem.findById(id).select('-hiddenTestCases');// jis field ko nahi lena only suko minus lga kr likh doo
+
 
              if(!fetchProblem){
                 return res.status(404).send("Problem is Missing");
@@ -161,7 +164,7 @@ const getAllProblem=async(req,res)=>{
   
   try{
        
-            const fetchProblem = await Problem.find({});
+            const fetchProblem = await Problem.find({}).select('_id title difficulty tags');
             // agar hme koi filter lgana hoga toh aase lgaynge---
             //await problem.find({'difficulty:'easy});
 

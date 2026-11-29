@@ -27,6 +27,8 @@ const createProblem = async (req,res)=>{
 
                 const testResult = await submitToken(resultToken);
 
+                // console.log(testResult);
+
                 for(const test of testResult){
                     if(test.status_id!=3){
                       return res.status(400).send("ERROR OCCURRED");
@@ -164,7 +166,7 @@ const getAllProblem=async(req,res)=>{
   
   try{
        
-            const fetchProblem = await Problem.find({}).select('_id title difficulty tags');
+            const fetchProblem = await Problem.find({}).select('_id title difficulty tags   ');
             // agar hme koi filter lgana hoga toh aase lgaynge---
             //await problem.find({'difficulty:'easy});
 

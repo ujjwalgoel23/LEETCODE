@@ -3,12 +3,12 @@ const {mongoose,Schema}=require('mongoose');
 const submissionSchema= new Schema({
     userId:{
         type: Schema.Types.ObjectId,
-        ref:'User',
+        ref:'user',
         required:true
     },
     problemId:{
         type:Schema.Types.ObjectId,
-        ref:'Problem',
+        ref:'problem',
         required:true
     },
     code:{
@@ -18,7 +18,7 @@ const submissionSchema= new Schema({
     language:{
         type:String,
         required:true,
-        enum:['javascript','python','cpp','java','c','typescript']
+        enum:['javascript','python','c++','java','c','typescript']
     },
     status:{
         type:String,
@@ -47,6 +47,7 @@ const submissionSchema= new Schema({
 },{
     timestamps:true
 }) 
+submissionSchema.index({userId:1 , problemId:1}); //1 denotes the ascending order
 
 const Submission= mongoose.model("submission",submissionSchema);
 

@@ -1,5 +1,6 @@
 const axios = require('axios');
-const submissions=require("../controllers/userProblem"); 
+const submissions=require("../controllers/userProblem");
+require('dotenv').config();
 
 const getLanguageById = (lang)=>{
     const language={
@@ -25,7 +26,7 @@ const submitBatch = async(submissions)=>{
         base64_encoded:'false'
     },
     headers:{
-        'x-rapidapi-key':'b7055c95acmsh34946e84e4e6f61p1448adjsn7ebce46cd253',
+        'x-rapidapi-key':process.env.JUDGE0_KEY,
         'x-rapidapi-host': 'judge0-ce.p.rapidapi.com',
         'Content-Type':'application/json'
     },
@@ -59,7 +60,7 @@ const submitToken = async(resultToken)=>{
             fields:'*'
         },
         headers:{
-            'x-rapidapi-key':'0d06a704a2msha80d5bafcf3f455p1d5167jsn8e6166b29a91',
+            'x-rapidapi-key':process.env.JUDGE0_KEY,
              'x-rapidapi-host': 'judge0-ce.p.rapidapi.com',
         }
     };

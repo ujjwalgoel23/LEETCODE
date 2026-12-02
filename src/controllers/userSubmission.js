@@ -12,7 +12,7 @@ const {getLanguageById,submitBatch,submitToken}= require("../utils/problemUtilit
         const {language, code}= req.body;
 
         if(!userId || !code || !problemId || !language)
-            return res.status(400).send("Some Field Missing");
+            return res.status(400).send("Some Field is  Missing");
 
         //fetch the problem from the database
         const problem = await Problem.findById(problemId);
@@ -73,20 +73,70 @@ const {getLanguageById,submitBatch,submitToken}= require("../utils/problemUtilit
                  }
 
                  //store the result in database in submission
+
+                 submittedResult.status=status;
+                 submittedResult.testCasesPassed = testCasesPassed;
+                 submittedResult.errorMessage = errorMessage;
+                 submittedResult.memory = memory;
+                 submittedResult.runtime = runtime;  
                  
+                 await submittedResult.save();
 
+               //  problem id ko insert krnge userschema ke probelmsolved mein if it is not present there..
+             // request.result ke andar user ki infomation save hai 
+               if(!req.result.problemSolved.includes(problemId) ){
+                req.result.problemSolved.push(problemId);
+                await req.result.save();
+               }
 
-
-                           
-
-
-
+                 res.status(201).send(submittedResult);
 
     }
     catch(err){
-        
+        res.status(500).send('ERROR: '+err);      
+    }
+
+ }
+
+const runCode = async(req,res)=>{
+    
+    try{
+        const userId = req.result._id;
+        const problemId = req.params.id;
+
+        const {language, code}= req.body;
+
+        if(!userId || !code || !problemId || !language)
+            return res.status(400).send("Some Field is  Missing");
+
+        //fetch the problem from the database
+        const problem = await Problem.findById(problemId);
+
+        //judge0 ko code submit krna hai..
+                const languageId= getLanguageById(language);
+                
+                const submissions = problem.visibleTestCases.map((testcase)=>({
+                    source_code:code,
+                    language_id:languageId,
+                    stdin:testcase.input,
+                    expected_output:testcase.output
+            
+                 }));
+
+                 const submitResult= await submitBatch(submissions);
+
+                 const resultToken=submitResult.map((value)=>value.token);
+
+                 const testResult = await submitToken(resultToken);
+
+                 res.status(201).send(testResult);
+
+    }
+    catch(err){
+        res.status(500).send('ERROR: '+err);      
     }
 
 
- }
- module.exports=submitCode;
+}
+
+ module.exports={submitCode,runCode};

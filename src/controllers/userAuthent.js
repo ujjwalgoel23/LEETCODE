@@ -1,4 +1,5 @@
 const redisClient = require("../config/redis");
+const Submission = require("../models/submission");
 const User=require("../models/user");
 const validate= require("../utils/validator");
 const bcrypt=require('bcrypt');
@@ -95,4 +96,24 @@ const adminRegister=async(req,res)=>{
 
 }
 
-module.exports={register,login,logout,adminRegister};
+const deleteProfile= async (req,res)=>{
+
+    try{
+        const userId= req.result._id;
+        //delete from userSchema
+      await  User.findByIdAndDelete(userId);
+
+      //delete from submissionschema
+      // await Submission.deleteMany({userId}); OR
+      
+
+       res.status(200).send("delete successfully");
+
+    }
+    catch(err){
+        res.status(500).send("Internal Server Error");
+
+    }
+}
+
+module.exports={register,login,logout,adminRegister,deleteProfile};

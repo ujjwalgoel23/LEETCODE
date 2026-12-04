@@ -19,8 +19,17 @@ const register= async(req,res)=>{
         const user= await User.create(req.body);
 
        const token= jwt.sign({_id:user._id, emailId:emailId,role:'user'},process.env.JWT_KEY,{expiresIn:3600});
+
+       const reply={
+            firstName:user.firstName,
+            _id: user._id,
+            emailId:user.emailId
+        }
        res.cookie('token',token,{expiresIn:"1h"}); 
-       res.status(201).send("User Registered Successfully");
+       res.status(200).json({
+            user:reply,
+            message:"Register Successfully"
+        });
 
     }
     catch(err){
@@ -41,9 +50,18 @@ const login=async(req,res)=>{
         if(!match){
             throw new Error ("INVALID CREDENTIALS")
         }
+        const reply={
+            firstName:user.firstName,
+            _id: user._id,
+            emailId:user.emailId
+        }
+
         const token= jwt.sign({_id:user._id, emailId:emailId, role:user.role},process.env.JWT_KEY,{expiresIn:3600});
         res.cookie('token',token,{expiresIn:"1h"});
-        res.status(200).send("LOGGED IN  SUCCESSFULLY");
+        res.status(201).json({
+            user:reply,
+            message:"Login Successfully"
+        });
 
     }
     catch(err){

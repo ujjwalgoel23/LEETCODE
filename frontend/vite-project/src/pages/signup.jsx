@@ -1,14 +1,37 @@
-import {useForm} from "react-hook-form"
+import {useForm} from "react-hook-form";
+import {zodResolver} from "@hookform/resolvers/zod";
+import { z} from "zod";
+
+//schema validation for signup form 
+
+const signupSchema= z.object({
+    firstName: z.string().min(3,"Minimum Character should be 3"),
+    emailId: z.string().email("Invalid EmailId"),
+    password: z.string().min(8,"Password is too Weak") 
+})
+
+
 
 export default function SignUp(){
 
-    const { register,handleSubmit,formState: { errors }} = useForm();
+    const { register,handleSubmit,formState: { errors }} = useForm({resolver:zodResolver(signupSchema)});
+    
     const submittedData= (data)=>{
         console.log(data);
     }
 
     return(
-         <form onSubmit={handleSubmit(submittedData)}>
+         <form onSubmit={handleSubmit(submittedData)} className="flex flex-col min-h-screen justify-center items-center gap-y-2 max-w-xl ml-50 color-red"> 
+         <input {...register('firstName') } placeholder="Enter your Name"/>
+         { errors.firstName ? (<span> {errors.firstName.message}</span>):null} 
+
+         <input {...register('emailId')}  placeholder="enter Email-Id"/>
+         { errors.emailId ? (<span> {errors.emailId.message}</span>):null} 
+
+         <input {...register('password')}  placeholder="Enter Password" type="password" />
+         { errors.password ? (<span> {errors.password.message}</span>):null} 
+
+         <button type='submit' className="btn btn-wide">SignUp</button>
 
          </form>
     )

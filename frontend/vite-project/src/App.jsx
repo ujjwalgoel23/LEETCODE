@@ -1,11 +1,10 @@
-import { Route,Routes } from "react-router";
+import { Route,Routes, Navigate  } from "react-router";
 import HomePage from "./pages/homepage";
 import SignUp from "./pages/signup";
 import Login from "./pages/login";
 import {checkAuth} from "./authSlice";
 import { useDispatch,useSelector } from "react-redux";
 import { useEffect } from "react";
-
 
 
 function App(){
@@ -15,14 +14,14 @@ function App(){
 
  useEffect(()=>{
   dispatch(checkAuth());
- },[isAuthenticated]);
+ },[dispatch]);
  
   return(
     <>
     <Routes>
-      <Route path="/" element={<HomePage/>}></Route>
-      <Route path="/login" element={<Login/>}></Route>
-      <Route path="/signup" element={ <SignUp/>}></Route>
+      <Route path="/" element={ isAuthenticated ? <HomePage/>: <Navigate to="/signup"/>}></Route>
+      <Route path="/login" element={ isAuthenticated? <Navigate to="/" />:<Login/>}></Route>
+      <Route path="/signup" element={ isAuthenticated? <Navigate to="/" />:<SignUp/>}></Route>
     </Routes>
     </>
   )
